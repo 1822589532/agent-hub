@@ -1,0 +1,5 @@
+Defaults!/usr/local/libexec/agent-hub-gateway env_keep += "SSH_ORIGINAL_COMMAND"
+hub-main ALL=(root) NOPASSWD: /usr/local/libexec/agent-hub-gateway --member main
+hub-a ALL=(root) NOPASSWD: /usr/local/libexec/agent-hub-gateway --member A
+hub-b ALL=(root) NOPASSWD: /usr/local/libexec/agent-hub-gateway --member B
+hub-approver ALL=(root) NOPASSWD: /usr/local/libexec/agent-hub-gateway --member approver

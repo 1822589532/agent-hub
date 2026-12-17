@@ -1,0 +1,41 @@
+# Agent Hub dedicated sshd instance (port 2222 only).
+# The server's main sshd on port 22 is untouched.
+Port 2222
+AddressFamily any
+HostKey /etc/ssh/ssh_host_ed25519_key
+PidFile /run/sshd-agenthub.pid
+
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM no
+StrictModes yes
+
+AllowUsers hub-main hub-a hub-b hub-approver
+AuthorizedKeysFile /etc/agent-hub/authorized_keys/%u
+
+PermitTTY no
+AllowAgentForwarding no
+AllowTcpForwarding no
+X11Forwarding no
+PermitTunnel no
+PermitUserEnvironment no
+PermitUserRC no
+GatewayPorts no
+
+MaxAuthTries 3
+LoginGraceTime 20
+ClientAliveInterval 60
+ClientAliveCountMax 2
+
+Match User hub-main
+    ForceCommand /usr/bin/sudo -n /usr/local/libexec/agent-hub-gateway --member main
+Match User hub-a
+    ForceCommand /usr/bin/sudo -n /usr/local/libexec/agent-hub-gateway --member A
+Match User hub-b
+    ForceCommand /usr/bin/sudo -n /usr/local/libexec/agent-hub-gateway --member B
+Match User hub-approver
+    ForceCommand /usr/bin/sudo -n /usr/local/libexec/agent-hub-gateway --member approver

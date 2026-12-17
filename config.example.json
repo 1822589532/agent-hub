@@ -1,0 +1,14 @@
+{
+  "protocol_version": 1,
+  "default_lease_seconds": 900,
+  "degraded_lease_seconds": 2700,
+  "heartbeat_seconds": 300,
+  "max_attempts_normal": 3,
+  "max_attempts_redline": 2,
+  "breaker_fail_streak": 3,
+  "deadman_seconds": 1800,
+  "approval_ttl_seconds": 7200,
+  "global_quota_day": 1500,
+  "backup_retention_days": 14,
+  "external_send_enabled": false
+}
